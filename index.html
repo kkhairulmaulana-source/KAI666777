@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAI666777 - Gaming Account Shop</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #0a0a0f;
+            color: #00ffcc;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.5s ease;
+        }
+
+        /* ===== ANIMASI ===== */
+        @keyframes glitch {
+            0% { text-shadow: 2px 0 #ff00ff, -2px 0 #00ffff; }
+            25% { text-shadow: -2px 0 #ff00ff, 2px 0 #00ffff; }
+            50% { text-shadow: 2px 2px #ff00ff, -2px -2px #00ffff; }
+            75% { text-shadow: -2px 2px #ff00ff, 2px -2px #00ffff; }
+            100% { text-shadow: 2px 0 #ff00ff, -2px 0 #00ffff; }
+        }
+
+        @keyframes scanline {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 100%; }
+        }
+
+        @keyframes neonPulse {
+            0%, 100% { box-shadow: 0 0 10px #00ffcc, 0 0 20px #00ffcc, 0 0 40px #00ffcc33; }
+            50% { box-shadow: 0 0 20px #ff00ff, 0 0 40px #ff00ff, 0 0 80px #ff00ff33; }
+        }
+
+        /* ===== SCANLINE ===== */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(0deg, rgba(0,255,204,0.02) 0px, rgba(0,255,204,0.02) 2px, transparent 2px, transparent 4px);
+            pointer-events: none;
+            z-index: 9999;
+            animation: scanline 20s linear infinite;
+        }
+
+        /* ===== LOGIN OVERLAY ===== */
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .login-overlay.hidden {
+            display: none;
+        }
+
+        .login-box {
+            background: rgba(10, 10, 20, 0.95);
+            border: 2px solid #00ffcc;
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 0 60px rgba(0,255,204,0.1);
+        }
+
+        .login-box h2 {
+            color: #ff00ff;
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(255,0,255,0.3);
+            animation: glitch 3s infinite;
+        }
+
+        .login-box p {
+            color: #88ddcc;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+            background: rgba(0, 255, 204, 0.02);
+            border: 1px solid rgba(0, 255, 204, 0.2);
+            border-radius: 6px;
+            color: #00ffcc;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .login-box input:focus {
+            outline: none;
+            border-color: #00ffcc;
+            box-shadow: 0 0 20px rgba(0,255,204,0.05);
+        }
+
+        .login-box .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 255, 204, 0.1);
+            border: 2px solid #00ffcc;
+            border-radius: 6px;
+            color: #00ffcc;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .login-box .login-btn:hover {
+            background: rgba(0, 255, 204, 0.15);
+            box-shadow: 0 0 30px rgba(0,255,204,0.1);
+        }
+
+        .login-box .login-error {
+            color: #ff0044;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 13px;
+            display: none;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 260px;
+            height: 100vh;
+            background: rgba(10, 10, 20, 0.95);
+            border-right: 2px solid #00ffcc;
+            padding: 20px;
+            overflow-y: auto;
+            z-index: 1000;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            box-shadow: 0 0 30px rgba(0,255,204,0.1);
+        }
+
+        .sidebar.open {
+            transform: translateX(0);
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sidebar::-webkit-scrollbar-track {
+            background: #0a0a0f;
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #00ffcc;
+            border-radius: 2px;
+        }
+
+        .sidebar .logo {
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff00ff;
+            text-shadow: 0 0 20px #ff00ff, 0 0 40px #ff00ff55;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #00ffcc;
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+            animation: glitch 3s infinite;
+        }
+
+        .sidebar .logo span {
+            color: #00ffcc;
+            text-shadow: 0 0 20px #00ffcc;
+        }
+
+        .menu-item {
+            margin-bottom: 8px;
+        }
+
+        .menu-item .menu-label {
+            display: block;
+            padding: 12px 16px;
+            background: rgba(0, 255, 204, 0.05);
+            border: 1px solid rgba(0, 255, 204, 0.2);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+            color: #00ffcc;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .menu-item .menu-label:hover {
+            background: rgba(0, 255, 204, 0.15);
+            border-color: #00ffcc;
+            box-shadow: 0 0 20px rgba(0,255,204,0.1);
+        }
+
+        .sub-menu {
+            display: none;
+            padding-left: 12px;
+            margin-top: 6px;
+        }
+
+        .sub-menu.show {
+            display: block;
+        }
+
+        .sub-menu a {
+            display: block;
+            padding: 8px 14px;
+            color: #88ddcc;
+            text-decoration: none;
+            border-radius: 4px;
+            margin: 3px 0;
+            transition: 0.3s;
+            font-size: 13px;
+            border-left: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .sub-menu a:hover {
+            background: rgba(0, 255, 204, 0.1);
+            border-left-color: #00ffcc;
+            color: #00ffcc;
+            padding-left: 20px;
+        }
+
+        .sub-menu .status-badge {
+            font-size: 11px;
+            padding: 2px 10px;
+            border-radius: 10px;
+            margin-left: 8px;
+        }
+
+        .status-badge.sold {
+            background: #ff0044;
+            color: #fff;
+            text-shadow: 0 0 10px #ff0044;
+        }
+
+        .status-badge.available {
+            background: #00ff88;
+            color: #000;
+            text-shadow: 0 0 10px #00ff88;
+        }
+
+        /* ===== CUSTOM MENU (DARI ADMIN) ===== */
+        .custom-menu-item .menu-label {
+            border-color: rgba(255, 0, 255, 0.3);
+            color: #ff00ff;
+        }
+
+        .custom-menu-item .menu-label:hover {
+            background: rgba(255, 0, 255, 0.1);
+            border-color: #ff00ff;
+        }
+
+        .sidebar-footer {
+            margin-top: 30px;
+            padding: 15px;
+            background: rgba(255, 0, 255, 0.05);
+            border: 1px solid rgba(255, 0, 255, 0.2);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .sidebar-footer p {
+            color: #ff00ff;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* ===== HAMBURGER ===== */
+        .hamburger {
+            position: fixed;
+            left: 20px;
+            top: 20px;
+            z-index: 1001;
+            background: rgba(0, 255, 204, 0.1);
+            border: 2px solid #00ffcc;
+            color: #00ffcc;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-size: 22px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-shadow: 0 0 10px #00ffcc;
+        }
+
+        .hamburger:hover {
+            background: rgba(0, 255, 204, 0.2);
+            box-shadow: 0 0 30px rgba(0,255,204,0.2);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            margin-left: 0;
+            padding: 20px;
+            transition: margin-left 0.3s ease;
+            padding-top: 80px;
+        }
+
+        .main-content.shifted {
+            margin-left: 260px;
+        }
+
+        /* ===== POSTER ===== */
+        .poster {
+            width: 100%;
+            height: 180px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #00ffcc;
+            box-shadow: 0 0 30px rgba(0,255,204,0.1);
+            background: linear-gradient(135deg, #0a0a1a, #1a0a2a);
+        }
+
+        .poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .poster .overlay-text {
+            position: absolute;
+            font-size: 38px;
+            font-weight: bold;
+            text-shadow: 0 0 20px #ff00ff, 0 0 40px #00ffcc, 0 0 80px #ff00ff55;
+            letter-spacing: 6px;
+            animation: glitch 2s infinite;
+            color: #fff;
+        }
+
+        .poster .overlay-text span {
+            color: #ff00ff;
+        }
+
+        /* ===== SEARCH ===== */
+        .search-box {
+            max-width: 500px;
+            margin: 0 auto 25px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid rgba(0, 255, 204, 0.3);
+            border-radius: 6px;
+            background: rgba(0, 255, 204, 0.05);
+            color: #00ffcc;
+            font-size: 14px;
+            font-family: 'Courier New', monospace;
+            transition: 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #00ffcc;
+            box-shadow: 0 0 30px rgba(0,255,204,0.1);
+        }
+
+        .search-box input::placeholder {
+            color: rgba(0, 255, 204, 0.3);
+        }
+
+        .search-box button {
+            padding: 12px 25px;
+            border: 2px solid #ff00ff;
+            border-radius: 6px;
+            background: rgba(255, 0, 255, 0.1);
+            color: #ff00ff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 10px #ff00ff;
+        }
+
+        .search-box button:hover {
+            background: rgba(255, 0, 255, 0.2);
+            box-shadow: 0 0 30px rgba(255,0,255,0.2);
+        }
+
+        /* ===== GRID AKUN ===== */
+        .account-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        /* ===== CARD AKUN ===== */
+        .account-card {
+            background: rgba(10, 10, 20, 0.8);
+            border: 2px solid rgba(0, 255, 204, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .account-card:hover {
+            border-color: #00ffcc;
+            transform: translateY(-4px);
+            box-shadow: 0 0 40px rgba(0,255,204,0.15);
+        }
+
+        .account-card .card-img {
+            width: 100%;
+            height: 200px;
+            background: rgba(0, 255, 204, 0.02);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #00ffcc;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .account-card .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .account-card .card-img .platform-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.7);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            color: #00ffcc;
+            border: 1px solid #00ffcc;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .account-card .card-body {
+            padding: 15px;
+        }
+
+        .account-card .card-body h3 {
+            color: #ff00ff;
+            font-size: 18px;
+            margin-bottom: 4px;
+            text-shadow: 0 0 20px rgba(255,0,255,0.2);
+        }
+
+        .account-card .card-body .price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #00ffcc;
+            text-shadow: 0 0 20px rgba(0,255,204,0.2);
+        }
+
+        .account-card .card-body .status-badge {
+            display: inline-block;
+            padding: 3px 14px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-top: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .account-card .card-body .status-badge.sold {
+            background: rgba(255, 0, 68, 0.2);
+            border: 1px solid #ff0044;
+            color: #ff0044;
+        }
+
+        .account-card .card-body .status-badge.available {
+            background: rgba(0, 255, 136, 0.2);
+            border: 1px solid #00ff88;
+            color: #00ff88;
+        }
+
+        .account-card .glow-border {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ffcc, transparent);
+            animation: neonPulse 2s infinite;
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: rgba(10, 10, 20, 0.95);
+            max-width: 600px;
+            width: 100%;
+            border-radius: 12px;
+            padding: 30px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 2px solid #00ffcc;
+            box-shadow: 0 0 60px rgba(0,255,204,0.1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: #ff0044;
+            font-size: 28px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-shadow: 0 0 20px #ff0044;
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg);
+        }
+
+        .modal-content .detail-img {
+            width: 100%;
+            height: 250px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            color: #00ffcc;
+            margin-bottom: 15px;
+            background: rgba(0, 255, 204, 0.02);
+            border: 1px solid rgba(0, 255, 204, 0.1);
+            overflow: hidden;
+        }
+
+        .modal-content .detail-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .gallery-grid .gallery-item {
+            height: 100px;
+            background: rgba(0, 255, 204, 0.05);
+            border: 1px solid rgba(0, 255, 204, 0.1);
+            border-radius: 6px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .gallery-grid .gallery-item:hover {
+            border-color: #00ffcc;
+            transform: scale(1.02);
+        }
+
+        .gallery-grid .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-content .detail-name {
+            color: #ff00ff;
+            font-size: 24px;
+            text-shadow: 0 0 20px rgba(255,0,255,0.3);
+        }
+
+        .modal-content .detail-price {
+            font-size: 28px;
+            font-weight: bold;
+            color: #00ffcc;
+            text-shadow: 0 0 30px rgba(0,255,204,0.2);
+        }
+
+        .modal-content .detail-desc {
+            color: #88ddcc;
+            margin: 12px 0;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .modal-content .detail-link {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(255, 0, 255, 0.1);
+            border: 1px solid #ff00ff;
+            color: #ff00ff;
+            border-radius: 4px;
+            text-decoration: none;
+            margin: 5px 0 12px 0;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .modal-content .detail-link:hover {
+            background: rgba(255, 0, 255, 0.2);
+        }
+
+        .modal-content .btn-cart {
+            width: 100%;
+            padding: 14px;
+            background: rgba(0, 255, 204, 0.1);
+            border: 2px solid #00ffcc;
+            border-radius: 6px;
+            color: #00ffcc;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(0,255,204,0.2);
+        }
+
+        .modal-content .btn-cart:hover:not(:disabled) {
+            background: rgba(0, 255, 204, 0.15);
+            box-shadow: 0 0 40px rgba(0,255,204,0.15);
+        }
+
+        .modal-content .btn-cart:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            border-color: #ff0044;
+            color: #ff0044;
+        }
+
+        /* ===== CONTACT BUTTON ===== */
+        .contact-btn {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            background: rgba(0, 255, 204, 0.1);
+            border: 2px solid #00ffcc;
+            color: #00ffcc;
+            padding: 14px 22px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 999;
+            transition: 0.3s;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 20px rgba(0,255,204,0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-btn:hover {
+            background: rgba(0, 255, 204, 0.2);
+            box-shadow: 0 0 40px rgba(0,255,204,0.2);
+        }
+
+        /* ===== ADMIN PANEL ===== */
+        .admin-panel {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background: rgba(10, 10, 20, 0.9);
+            border-radius: 10px;
+            border: 2px solid #ff00ff;
+            box-shadow: 0 0 40px rgba(255,0,255,0.05);
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .admin-panel h3 {
+            color: #ff00ff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(255,0,255,0.3);
+            letter-spacing: 2px;
+            font-size: 20px;
+        }
+
+        .admin-panel .form-group {
+            margin-bottom: 15px;
+        }
+
+        .admin-panel .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #88ddcc;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .admin-panel .form-group input,
+        .admin-panel .form-group textarea,
+        .admin-panel .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 6px;
+            border: 1px solid rgba(0, 255, 204, 0.2);
+            background: rgba(0, 255, 204, 0.02);
+            color: #00ffcc;
+            font-family: 'Courier New', monospace;
+            transition: 0.3s;
+        }
+
+        .admin-panel .form-group input:focus,
+        .admin-panel .form-group textarea:focus,
+        .admin-panel .form-group select:focus {
+            outline: none;
+            border-color: #00ffcc;
+            box-shadow: 0 0 20px rgba(0,255,204,0.05);
+        }
+
+        .admin-panel .form-group textarea {
+            min-height: 70px;
+            resize: vertical;
+        }
+
+        .admin-panel .btn-save {
+            padding: 12px 30px;
+            background: rgba(0, 255, 204, 0.1);
+            border: 2px solid #00ffcc;
+            border-radius: 6px;
+            color: #00ffcc;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .admin-panel .btn-save:hover {
+            background: rgba(0, 255, 204, 0.2);
+            box-shadow: 0 0 30px rgba(0,255,204,0.1);
+        }
+
+        .admin-panel .btn-danger {
+            border-color: #ff0044;
+            color: #ff0044;
+        }
+
+        .admin-panel .btn-danger:hover {
+            background: rgba(255, 0, 68, 0.2);
+        }
+
+        .admin-panel .admin-status {
+            color: #00ff88;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        /* ===== LIST MENU CUSTOM ===== */
+        .custom-menu-list {
+            margin-top: 10px;
+        }
+
+        .custom-menu-item-admin {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: rgba(255, 0, 255, 0.05);
+            border: 1px solid rgba(255, 0, 255, 0.1);
+            border-radius: 4px;
+            margin: 4px 0;
+        }
+
+        .custom-menu-item-admin .menu-name {
+            color: #ff00ff;
+            font-size: 13px;
+        }
+
+        .custom-menu-item-admin .menu-delete {
+            background: none;
+            border: none;
+            color: #ff0044;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .custom-menu-item-admin .menu-delete:hover {
+            text-shadow: 0 0 20px #ff0044;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content.shifted {
+                margin-left: 0;
+            }
+
+            .account-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .poster {
+                height: 120px;
+            }
+
+            .poster .overlay-text {
+                font-size: 22px;
+                letter-spacing: 3px;
+            }
+
+            .contact-btn {
+                padding: 10px 16px;
+                font-size: 12px;
+                right: 15px;
+                bottom: 15px;
+            }
+
+            .modal-content {
+                padding: 20px;
+                margin: 10px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid .gallery-item {
+                height: 80px;
+            }
+
+            .hamburger {
+                left: 10px;
+                top: 10px;
+                padding: 10px 14px;
+                font-size: 18px;
+            }
+
+            .main-content {
+                padding: 10px;
+                padding-top: 70px;
+            }
+
+            .login-box {
+                padding: 25px;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .account-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== LOGIN OVERLAY ===== -->
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-box">
+            <h2>🔐 KAI666777</h2>
+            <p>ADMIN ACCESS ONLY</p>
+            <input type="email" id="loginEmail" placeholder="Email Admin" value="kkhairulmaulana@gmail.com">
+            <input type="password" id="loginPassword" placeholder="Password" value="kai777666">
+            <button class="login-btn" onclick="loginAdmin()">🔑 LOGIN</button>
+            <div class="login-error" id="loginError">❌ Email atau password salah!</div>
+        </div>
+    </div>
+
+    <!-- ===== HAMBURGER ===== -->
+    <button class="hamburger" id="hamburgerBtn">☰</button>
+
+    <!-- ===== SIDEBAR ===== -->
+    <div class="sidebar" id="sidebar">
+        <div class="logo">KAI<span>666777</span></div>
+
+        <!-- Menu AKUN -->
+        <div class="menu-item">
+            <div class="menu-label" onclick="toggleSubMenu('akunMenu')">📱 AKUN ▾</div>
+            <div class="sub-menu" id="akunMenu">
+                <a onclick="filterAccounts('all')">⚡ SEMUA AKUN</a>
+                <a onclick="filterAccounts('available')">✅ TERSEDIA</a>
+                <a onclick="filterAccounts('sold')">❌ TERJUAL</a>
+            </div>
+        </div>
+
+        <!-- Menu PLATFORM -->
+        <div class="menu-item">
+            <div class="menu-label" onclick="toggleSubMenu('platformMenu')">🌐 PLATFORM ▾</div>
+            <div class="sub-menu" id="platformMenu">
+                <a onclick="filterPlatform('instagram')">📸 INSTAGRAM</a>
+                <a onclick="filterPlatform('tiktok')">🎵 TIKTOK</a>
+                <a onclick="filterPlatform('facebook')">📘 FACEBOOK</a>
+                <a onclick="filterPlatform('all')">🔄 SEMUA</a>
+            </div>
+        </div>
+
+        <!-- ===== CUSTOM MENU (DARI ADMIN) ===== -->
+        <div id="customMenuContainer"></div>
+
+        <!-- Menu ADMIN (hanya muncul setelah login) -->
+        <div class="menu-item" id="adminMenuMain" style="display:none;">
+            <div class="menu-label" onclick="toggleSubMenu('adminMenu')">🔑 ADMIN ▾</div>
+            <div class="sub-menu" id="adminMenu">
+                <a onclick="openAdminPanel()">📝 KELOLA AKUN</a>
+                <a onclick="openAdminPanel()">🖼 UBAH POSTER</a>
+                <a onclick="openAdminPanel()">🎨 UBAH BACKGROUND</a>
+                <a onclick="openAdminPanel()">📞 UBAH WA</a>
+                <a onclick="openAdminPanel()">📋 BUAT MENU BARU</a>
+                <a onclick="logoutAdmin()" style="color:#ff0044;">🚪 LOGOUT</a>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <p>⚡ ADMIN: <span id="displayWaNumber">0877-xxxx-xxxx</span></p>
+            <p style="color:#00ffcc; font-size:11px; margin-top:5px;">#GAMING #CYBER</p>
+        </div>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="main-content" id="mainContent">
+
+        <!-- Poster Atas -->
+        <div class="poster" id="mainPoster">
+            <span class="overlay-text">🔥 KAI<span>666777</span> 🔥</span>
+        </div>
+
+        <!-- Search -->
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 CARI AKUN GAMING..." oninput="searchAccounts()">
+            <button onclick="searchAccounts()">🔍</button>
+        </div>
+
+        <!-- Grid Akun -->
+        <div class="account-grid" id="accountGrid"></div>
+
+        <!-- ===== ADMIN PANEL ===== -->
+        <div class="admin-panel" id="adminPanel">
+            <h3>🔑 ADMIN PANEL</h3>
+            
+            <!-- Form Tambah Akun -->
+            <form id="adminForm">
+                <div class="form-group">
+                    <label>NAMA AKUN</label>
+                    <input type="text" id="accName" placeholder="Ex: GAMING PRO" required>
+                </div>
+                <div class="form-group">
+                    <label>PLATFORM</label>
+                    <select id="accPlatform">
+                        <option value="instagram">INSTAGRAM</option>
+                        <option value="tiktok">TIKTOK</option>
+                        <option value="facebook">FACEBOOK</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>HARGA (RP)</label>
+                    <input type="number" id="accPrice" placeholder="50000" required>
+                </div>
+                <div class="form-group">
+                    <label>DESKRIPSI</label>
+                    <textarea id="accDesc" placeholder="Detail akun gaming..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>LINK (OPSIONAL)</label>
+                    <input type="url" id="accLink" placeholder="https://instagram.com/username">
+                </div>
+                <div class="form-group">
+                    <label>FOTO SPEK (GALLERY)</label>
+                    <input type="text" id="accGallery" placeholder="URL1, URL2, URL3 (pisah dengan koma)">
+                    <small style="color:#666;">Masukkan URL gambar untuk galeri spek akun</small>
+                </div>
+                <div class="form-group">
+                    <label>STATUS</label>
+                    <select id="accStatus">
+                        <option value="available">TERSEDIA</option>
+                        <option value="sold">TERJUAL</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>FOTO UTAMA (URL atau upload)</label>
+                    <input type="file" id="accImage" accept="image/*">
+                    <input type="text" id="accImageUrl" placeholder="https://..." style="margin-top:5px;">
+                </div>
+                <button type="button" class="btn-save" onclick="saveAccount()">💾 SIMPAN AKUN</button>
+                <button type="button" class="btn-save btn-danger" onclick="resetAdminForm()">🔄 RESET</button>
+            </form>
+
+            <div class="admin-status" id="adminStatus">✅ Siap!</div>
+
+            <!-- Ubah Poster -->
+            <div style="margin-top:25px; border-top:1px solid rgba(0,255,204,0.1); padding-top:20px;">
+                <h4 style="color:#00ffcc;">🖼 UBAH POSTER</h4>
+                <div class="form-group">
+                    <input type="file" id="posterUpload" accept="image/*">
+                </div>
+                <button class="btn-save" onclick="changePoster()">📤 GANTI POSTER</button>
+            </div>
+
+            <!-- Ubah Background -->
+            <div style="margin-top:25px; border-top:1px solid rgba(0,255,204,0.1); padding-top:20px;">
+                <h4 style="color:#00ffcc;">🎨 UBAH BACKGROUND</h4>
+                <div class="form-group">
+                    <label>WARNA BACKGROUND</label>
+                    <input type="color" id="bgColorPicker" value="#0a0a0f" style="height:50px; padding:4px;">
+                </div>
+                <div class="form-group">
+                    <label>URL GAMBAR BACKGROUND</label>
+                    <input type="text" id="bgImageUrl" placeholder="https://... (kosongkan untuk warna solid)">
+                </div>
+                <button class="btn-save" onclick="changeBackground()">🎨 TERAPKAN</button>
+            </div>
+
+            <!-- Ubah Nomor WA -->
+            <div style="margin-top:25px; border-top:1px solid rgba(0,255,204,0.1); padding-top:20px;">
+                <h4 style="color:#00ffcc;">📞 UBAH NOMOR WA</h4>
+                <div class="form-group">
+                    <label>NOMOR WHATSAPP (DENGAN 62)</label>
+                    <input type="text" id="waNumberInput" value="6287700000000" placeholder="628xxxxxxxxxx">
+                </div>
+                <button class="btn-save" onclick="changeWaNumber()">💾 SIMPAN WA</button>
+            </div>
+
+            <!-- ===== BUAT MENU BARU ===== -->
+            <div style="margin-top:25px; border-top:1px solid rgba(255,0,255,0.2); padding-top:20px;">
+                <h4 style="color:#ff00ff;">📋 BUAT MENU BARU</h4>
+                <div class="form-group">
+                    <label>NAMA MENU</label>
+                    <input type="text" id="newMenuName" placeholder="Ex: STREAMING, TOP UP, DLL">
+                </div>
+                <div class="form-group">
+                    <label>LINK/ACTION</label>
+                    <input type="text" id="newMenuAction" placeholder="https://... atau #action">
+                </div>
+                <div class="form-group">
+                    <label>ICON (OPTIONAL)</label>
+                    <input type="text" id="newMenuIcon" placeholder="🎮, 📺, ⚡, dll" value="🔗">
+                </div>
+                <button class="btn-save" onclick="addCustomMenu()" style="border-color:#ff00ff; color:#ff00ff;">➕ BUAT MENU</button>
+
+                <div style="margin-top:15px;">
+                    <h5 style="color:#88ddcc; font-size:13px;">MENU YANG SUDAH DIBUAT:</h5>
+                    <div class="custom-menu-list" id="customMenuListAdmin"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Poster Bawah -->
+        <div class="poster" style="margin-top: 30px; height: 100px; background: linear-gradient(135deg, #0a0a1a, #1a0a2a);">
+            <span class="overlay-text" style="font-size:22px;">🎮 GAMING ACCOUNT SHOP 🎮</span>
+        </div>
+    </div>
+
+    <!-- ===== CONTACT BUTTON ===== -->
+    <button class="contact-btn" id="contactBtn" onclick="contactAdmin()">
+        💬 HUBUNGI ADMIN
+    </button>
+
+    <!-- ===== MODAL DETAIL ===== -->
+    <div class="modal" id="detailModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div class="detail-img" id="detailImage">🎮</div>
+            <h2 class="detail-name" id="detailName">AKUN</h2>
+            <div class="detail-price" id="detailPrice">Rp 0</div>
+            <div id="detailLinkContainer"></div>
+            <div class="detail-desc" id="detailDesc">Deskripsi akun...</div>
+            
+            <div id="galleryContainer">
+                <p style="color:#88ddcc; font-size:13px; margin-bottom:8px;">📸 SPEK AKUN:</p>
+                <div class="gallery-grid" id="galleryGrid"></div>
+            </div>
+
+            <div id="detailStatus" style="margin:10px 0;"></div>
+            <button class="btn-cart" id="detailCartBtn" onclick="buyAccount()">🛒 MASUKKAN KERANJANG</button>
+        </div>
+    </div>
+
+    <script>
+        // ========== DATA ==========
+        let accounts = [
+            {
+                id: 1,
+                name: "INSTAGRAM PRO",
+                platform: "instagram",
+                price: 250000,
+                desc: "Akun Instagram Gaming dengan 10K followers, username unik, sudah verifikasi. Cocok untuk branding.",
+                link: "https://instagram.com/progaming",
+                gallery: [
+                    "https://picsum.photos/400/400?random=10",
+                    "https://picsum.photos/400/400?random=11",
+                    "https://picsum.photos/400/400?random=12"
+                ],
+                status: "available",
+                image: "https://picsum.photos/400/300?random=1"
+            },
+            {
+                id: 2,
+                name: "TIKTOK VIRAL",
+                platform: "tiktok",
+                price: 500000,
+                desc: "Akun TikTok gaming dengan 50K followers, banyak video viral, engagement tinggi. Siap upload!",
+                link: "https://tiktok.com/@gamingviral",
+                gallery: [
+                    "https://picsum.photos/400/400?random=13",
+                    "https://picsum.photos/400/400?random=14",
+                    "https://picsum.photos/400/400?random=15"
+                ],
+                status: "available",
+                image: "https://picsum.photos/400/300?random=2"
+            },
+            {
+                id: 3,
+                name: "FACEBOOK GAMING",
+                platform: "facebook",
+                price: 150000,
+                desc: "Akun Facebook dengan 5K teman, halaman gaming aktif, siap pakai untuk bisnis.",
+                link: "",
+                gallery: [
+                    "https://picsum.photos/400/400?random=16",
+                    "https://picsum.photos/400/400?random=17"
+                ],
+                status: "sold",
+                image: "https://picsum.photos/400/300?random=3"
+            },
+            {
+                id: 4,
+                name: "INSTAGRAM ART",
+                platform: "instagram",
+                price: 350000,
+                desc: "Akun Instagram bertema gaming art, 15K followers, niche kreatif, banyak kolaborasi.",
+                link: "https://instagram.com/gamingart",
+                gallery: [
+                    "https://picsum.photos/400/400?random=18",
+                    "https://picsum.photos/400/400?random=19",
+                    "https://picsum.photos/400/400?random=20"
+                ],
+                status: "available",
+                image: "https://picsum.photos/400/300?random=4"
+            },
+            {
+                id: 5,
+                name: "TIKTOK GAMING",
+                platform: "tiktok",
+                price: 750000,
+                desc: "Akun TikTok gaming pro dengan 100K followers, konten game populer, siap monetisasi.",
+                link: "https://tiktok.com/@gamingpro",
+                gallery: [
+                    "https://picsum.photos/400/400?random=21",
+                    "https://picsum.photos/400/400?random=22",
+                    "https://picsum.photos/400/400?random=23"
+                ],
+                status: "available",
+                image: "https://picsum.photos/400/300?random=5"
+            }
+        ];
+
+        // ===== CUSTOM MENU =====
+        let customMenus = [];
+
+        // ===== VARIABLES =====
+        let selectedAccount = null;
+        let currentFilter = 'all';
+        let currentPlatform = 'all';
+        let waNumber = '6287700000000';
+        let displayWa = '0877-xxxx-xxxx';
+        let isAdmin = false;
+
+        // ===== LOGIN =====
+        function loginAdmin() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const pass = document.getElementById('loginPassword').value.trim();
+            const error = document.getElementById('loginError');
+
+            if (email === 'kkhairulmaulana@gmail.com' && pass === 'kai777666') {
+                isAdmin = true;
+                document.getElementById('loginOverlay').classList.add('hidden');
+                document.getElementById('adminMenuMain').style.display = 'block';
+                document.getElementById('adminStatus').textContent = '✅ Selamat datang Admin!';
+                document.getElementById('adminStatus').style.color = '#ff00ff';
+                
+                // Load custom menus
+                loadCustomMenus();
+                renderCustomMenus();
+                renderCustomMenuAdmin();
+                
+                error.style.display = 'none';
+            } else {
+                error.style.display = 'block';
+                setTimeout(() => { error.style.display = 'none'; }, 3000);
+            }
+        }
+
+        // ===== LOGOUT =====
+        function logoutAdmin() {
+            isAdmin = false;
+            document.getElementById('loginOverlay').classList.remove('hidden');
+            document.getElementById('adminMenuMain').style.display = 'none';
+            document.getElementById('adminPanel').classList.remove('active');
+            document.getElementById('adminStatus').textContent = '✅ Siap!';
+            document.getElementById('adminStatus').style.color = '#00ff88';
+            // Reset login fields
+            document.getElementById('loginEmail').value = 'kkhairulmaulana@gmail.com';
+            document.getElementById('loginPassword').value = 'kai777666';
+        }
+
+        // ===== CUSTOM MENU =====
+        function addCustomMenu() {
+            if (!isAdmin) {
+                alert('⚠️ Anda harus login sebagai admin!');
+                return;
+            }
+
+            const name = document.getElementById('newMenuName').value.trim();
+            const action = document.getElementById('newMenuAction').value.trim();
+            const icon = document.getElementById('newMenuIcon').value.trim() || '🔗';
+
+            if (!name || !action) {
+                alert('⚠️ Nama menu dan action wajib diisi!');
+                return;
+            }
+
+            const newMenu = {
+                id: Date.now(),
+                name: name.toUpperCase(),
+                action: action,
+                icon: icon
+            };
+
+            customMenus.push(newMenu);
+            saveCustomMenus();
+            renderCustomMenus();
+            renderCustomMenuAdmin();
+
+            document.getElementById('newMenuName').value = '';
+            document.getElementById('newMenuAction').value = '';
+            document.getElementById('newMenuIcon').value = '🔗';
+            document.getElementById('adminStatus').textContent = `✅ Menu "${name}" berhasil dibuat!`;
+        }
+
+        function deleteCustomMenu(id) {
+            if (!isAdmin) {
+                alert('⚠️ Anda harus login sebagai admin!');
+                return;
+            }
+            if (!confirm('Hapus menu ini?')) return;
+            customMenus = customMenus.filter(m => m.id !== id);
+            saveCustomMenus();
+            renderCustomMenus();
+            renderCustomMenuAdmin();
+            document.getElementById('adminStatus').textContent = '✅ Menu berhasil dihapus!';
+        }
+
+        function renderCustomMenus() {
+            const container = document.getElementById('customMenuContainer');
+            if (customMenus.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+
+            container.innerHTML = customMenus.map(menu => `
+                <div class="menu-item custom-menu-item">
+                    <div class="menu-label" onclick="executeCustomMenu('${menu.action}')">
+                        ${menu.icon} ${menu.name}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderCustomMenuAdmin() {
+            const container = document.getElementById('customMenuListAdmin');
+            if (customMenus.length === 0) {
+                container.innerHTML = '<p style="color:#666; font-size:13px;">Belum ada menu custom</p>';
+                return;
+            }
+
+            container.innerHTML = customMenus.map(menu => `
+                <div class="custom-menu-item-admin">
+                    <span class="menu-name">${menu.icon} ${menu.name}</span>
+                    <span style="color:#666; font-size:11px; flex:1; padding:0 10px; word-break:break-all;">${menu.action}</span>
+                    <button class="menu-delete" onclick="deleteCustomMenu(${menu.id})">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function executeCustomMenu(action) {
+            if (action.startsWith('http://') || action.startsWith('https://')) {
+                window.open(action, '_blank');
+            } else if (action.startsWith('#')) {
+                // Internal action
+                const target = action.substring(1);
+                const el = document.getElementById(target);
+                if (el) {
+                    el.scrollIntoView({ behavior: 'smooth' });
+                }
+            } else {
+                // Coba buka sebagai link
+                try {
+                    window.open(action, '_blank');
+                } catch(e) {
+                    alert('⚠️ Action tidak valid: ' + action);
+                }
+            }
+            closeSidebar();
+        }
+
+        // ===== SAVE/LOAD CUSTOM MENU (localStorage) =====
+        function saveCustomMenus() {
+            try {
+                localStorage.setItem('kai_custom_menus', JSON.stringify(customMenus));
+            } catch(e) {}
+        }
+
+        function loadCustomMenus() {
+            try {
+                const data = localStorage.getItem('kai_custom_menus');
+                if (data) {
+                    customMenus = JSON.parse(data);
+                }
+            } catch(e) {
+                customMenus = [];
+            }
+        }
+
+        // ===== RENDER AKUN =====
+        function renderAccounts() {
+            const grid = document.getElementById('accountGrid');
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            
+            let filtered = accounts;
+
+            if (currentFilter === 'available') {
+                filtered = filtered.filter(acc => acc.status === 'available');
+            } else if (currentFilter === 'sold') {
+                filtered = filtered.filter(acc => acc.status === 'sold');
+            }
+
+            if (currentPlatform !== 'all') {
+                filtered = filtered.filter(acc => acc.platform === currentPlatform);
+            }
+
+            if (search) {
+                filtered = filtered.filter(acc => 
+                    acc.name.toLowerCase().includes(search) ||
+                    acc.platform.toLowerCase().includes(search) ||
+                    acc.desc.toLowerCase().includes(search)
+                );
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column:1/-1; text-align:center; padding:60px 20px; color:#555; border:2px dashed rgba(0,255,204,0.1); border-radius:10px;">
+                        <p style="font-size:48px; margin-bottom:15px;">🎮</p>
+                        <p style="color:#88ddcc;">TIDAK ADA AKUN DITEMUKAN</p>
+                        <p style="color:#444; font-size:13px;">Coba kata kunci lain</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(acc => {
+                const icon = acc.platform === 'instagram' ? '📸' : acc.platform === 'tiktok' ? '🎵' : '📘';
+                return `
+                    <div class="account-card" onclick="openDetail(${acc.id})">
+                        <div class="card-img">
+                            <img src="${acc.image}" alt="${acc.name}" onerror="this.style.display='none'; this.parentElement.innerHTML='🎮'">
+                            <span class="platform-tag">${icon} ${acc.platform}</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>${acc.name}</h3>
+                            <div class="price">Rp ${acc.price.toLocaleString()}</div>
+                            <span class="status-badge ${acc.status}">${acc.status === 'available' ? '✅ TERSEDIA' : '❌ TERJUAL'}</span>
+                        </div>
+                        <div class="glow-border"></div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ===== FILTER =====
+        function filterAccounts(status) {
+            currentFilter = status;
+            renderAccounts();
+            closeSidebar();
+        }
+
+        function filterPlatform(platform) {
+            currentPlatform = platform;
+            renderAccounts();
+            closeSidebar();
+        }
+
+        function searchAccounts() {
+            renderAccounts();
+        }
+
+        // ===== SIDEBAR =====
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const main = document.getElementById('mainContent');
+            sidebar.classList.toggle('open');
+            main.classList.toggle('shifted');
+        }
+
+        function closeSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const main = document.getElementById('mainContent');
+            sidebar.classList.remove('open');
+            main.classList.remove('shifted');
+        }
+
+        function toggleSubMenu(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('show');
+        }
+
+        document.getElementById('hamburgerBtn').addEventListener('click', toggleSidebar);
+
+        // ===== MODAL DETAIL =====
+        function openDetail(id) {
+            const acc = accounts.find(a => a.id === id);
+            if (!acc) return;
+            selectedAccount = acc;
+
+            document.getElementById('detailName').textContent = acc.name;
+            document.getElementById('detailPrice').textContent = `Rp ${acc.price.toLocaleString()}`;
+            document.getElementById('detailDesc').textContent = acc.desc;
+            
+            const imgContainer = document.getElementById('detailImage');
+            imgContainer.innerHTML = `<img src="${acc.image}" alt="${acc.name}" onerror="this.style.display='none'; this.parentElement.innerHTML='🎮'">`;
+            
+            const statusDiv = document.getElementById('detailStatus');
+            statusDiv.innerHTML = `<span class="status-badge ${acc.status}" style="font-size:14px; padding:4px 18px;">${acc.status === 'available' ? '✅ TERSEDIA' : '❌ TERJUAL'}</span>`;
+            
+            const linkContainer = document.getElementById('detailLinkContainer');
+            if (acc.link && acc.link.trim() !== '') {
+                linkContainer.innerHTML = `<a href="${acc.link}" target="_blank" class="detail-link">🔗 ${acc.link}</a>`;
+            } else {
+                linkContainer.innerHTML = '';
+            }
+
+            const galleryGrid = document.getElementById('galleryGrid');
+            if (acc.gallery && acc.gallery.length > 0) {
+                galleryGrid.innerHTML = acc.gallery.map(img => `
+                    <div class="gallery-item" onclick="window.open('${img}', '_blank')">
+                        <img src="${img}" alt="spek" onerror="this.style.display='none'; this.parentElement.innerHTML='📸'">
+                    </div>
+                `).join('');
+                document.getElementById('galleryContainer').style.display = 'block';
+            } else {
+                document.getElementById('galleryContainer').style.display = 'none';
+            }
+
+            const cartBtn = document.getElementById('detailCartBtn');
+            if (acc.status === 'sold') {
+                cartBtn.disabled = true;
+                cartBtn.textContent = '❌ AKUN TERJUAL';
+            } else {
+                cartBtn.disabled = false;
+                cartBtn.textContent = '🛒 MASUKKAN KERANJANG';
+            }
+
+            document.getElementById('detailModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('detailModal').classList.remove('active');
+        }
+
+        // ===== BELI =====
+        function buyAccount() {
+            if (!selectedAccount || selectedAccount.status === 'sold') return;
+            
+            let pesan = `🔥 PEMBELIAN AKUN GAMING 🔥\n\n`;
+            pesan += `📌 NAMA: ${selectedAccount.name}\n`;
+            pesan += `🌐 PLATFORM: ${selectedAccount.platform.toUpperCase()}\n`;
+            pesan += `💰 HARGA: Rp ${selectedAccount.price.toLocaleString()}\n`;
+            if (selectedAccount.link) pesan += `🔗 LINK: ${selectedAccount.link}\n`;
+            pesan += `\n📱 Web: KAI666777`;
+            
+            const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(pesan)}`;
+            window.open(url, '_blank');
+            closeModal();
+        }
+
+        // ===== HUBUNGI ADMIN =====
+        function contactAdmin() {
+            const pesan = `🎮 Halo admin KAI666777, saya tertarik dengan akun gaming yang tersedia.`;
+            const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(pesan)}`;
+            window.open(url, '_blank');
+        }
+
+        // ===== ADMIN PANEL =====
+        function openAdminPanel() {
+            if (!isAdmin) {
+                alert('⚠️ Anda harus login sebagai admin!');
+                document.getElementById('loginOverlay').classList.remove('hidden');
+                return;
+            }
+            const panel = document.getElementById('adminPanel');
+            panel.classList.toggle('active');
+            closeSidebar();
+            document.getElementById('waNumberInput').value = waNumber;
+            renderCustomMenuAdmin();
+        }
+
+        function saveAccount() {
+            if (!isAdmin) {
+                alert('⚠️ Anda harus login sebagai admin!');
+                return;
+            }
+
+            const name = document.getElementById('accName').value.trim().toUpperCase();
+            const platform = document.getElementById('accPlatform').value;
+            const price = parseInt(document.getElementById('accPrice').value);
+            const desc = document.getElementById('accDesc').value.trim();
+            const link = document.getElementById('accLink').value.trim();
+            const galleryInput = document.getElementById('accGallery').value.trim();
+            const status = document.getElementById('accStatus').value;
+            const fileInput = document.getElementById('accImage');
+            const imageUrl = document.getElementById('accImageUrl').value.trim();
+
+            if (!name || !price) {
+                alert('⚠️ Nama dan harga wajib diisi!');
+                return;
+            }
+
+            let gallery = [];
+            if (galleryInput) {
+                gallery = galleryInput.split(',').map(s => s.trim()).filter(s => s);
+            }
+
+            let image = imageUrl || 'https://picsum.photos/400/300?random=' + Date.now();
+
+            if (fileInput.files.length > 0) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    image = e.target.result;
+                    addAccount(name, platform, price, desc, link, gallery, status, image);
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                addAccount(name, platform, price, desc, link, gallery, status, image);
+            }
+        }
+
+        function addAccount(name, platform, price, desc, link, gallery, status, image) {
+            const newAcc = {
+                id: Date.now(),
+                name,
+                platform,
+                price,
+                desc: desc || 'Akun gaming siap pakai.',
+                link: link || '',
+                gallery: gallery,
+                status,
+                image
+            };
+            accounts.push(newAcc);
+            renderAccounts();
+            document.getElementById('adminStatus').textContent = `✅ AKUN "${name}" BERHASIL DISIMPAN!`;
+            document.getElementById('adminStatus').style.color = '#00ff88';
+            resetAdminForm();
+        }
+
+        function resetAdminForm() {
+            document.getElementById('accName').value = '';
+            document.getElementById('accPlatform').value = 'instagram';
+            document.getElementById('accPrice').value = '';
+            document.getElementById('accDesc').value = '';
+            document.getElementById('accLink').value = '';
+            document.getElementById('accGallery').value = '';
+            document.getElementById('accStatus').value = 'available';
+            document.getElementById('accImage').value = '';
+            document.getElementById('accImageUrl').value = '';
+        }
+
+        // ===== UBAH POSTER =====
+        function changePoster() {
+            if (!isAdmin) {
+                alert('⚠️ Anda harus login sebagai admin!');
+                return;
+            }
+            const fileInput = document.getElementById('posterUpload');
+            if (fileInput.files.length === 0) {
+                alert('⚠️ Pilih gambar poster terlebih dahulu!');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const poster = document.getElementById('mainPoster');
+                poster.innerHTML = `<img src="${e.target.result}" alt="Poster">`;
+                document.getElementById('adminStatus').textContent = '✅ POSTER BERHASIL DIUBAH!';
+            };
+            reader.readAsDataURL(fileInput.files[0]);
+        }
+
+        // ===== UBAH BACKGROUND =====
+        function changeBackground() {
+            if (!isAdmin) {
+                alert('⚠️ Anda harus login sebagai admin!');
+                return;
+            }
+            const color = document.getElementById('bgColorPicker').value;
+            const imageUrl = document.getElementById('bgImageUrl').value.trim();
+
+            if (imageUrl) {
+                document.body.style.background = `url('${imageUrl}') center/cover fixed`;
+                document.body.style.backgroundBlendMode = 'overlay';
+            } else {
+                document.body.style.background = color;
+            }
+            document.getElementById('adminStatus').textContent = '✅ BACKGROUND BERHASIL DIUBAH!';
+        }
+
+        // ===== UBAH NOMOR WA =====
+        function changeWaNumber() {
+            if (!isAdmin) {
+                alert('⚠️ Anda harus login sebagai admin!');
+                return;
+            }
+            const input = document.getElementById('waNumberInput').value.trim();
+            if (!input) {
+                alert('⚠️ Masukkan nomor WhatsApp!');
+                return;
+            }
+            let clean = input.replace(/[^0-9]/g, '');
+            if (!clean.startsWith('62')) {
+                clean = '62' + clean;
+            }
+            waNumber = clean;
+            
+            let display = clean;
+            if (clean.length > 4) {
+                display = clean.slice(0, 4) + '-' + clean.slice(4, 8) + '-' + clean.slice(8);
+            }
+            displayWa = display;
+            document.getElementById('displayWaNumber').textContent = display;
+            document.getElementById('adminStatus').textContent = `✅ NOMOR WA BERHASIL DIUBAH: ${display}`;
+        }
+
+        // ===== ENTER KEY UNTUK LOGIN =====
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !document.getElementById('loginOverlay').classList.contains('hidden')) {
+                loginAdmin();
+            }
+        });
+
+        // ===== INIT =====
+        loadCustomMenus();
+        renderAccounts();
+        renderCustomMenus();
+        renderCustomMenuAdmin();
+        document.getElementById('displayWaNumber').textContent = displayWa;
+
+        // Close modal klik luar
+        document.getElementById('detailModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // Enter untuk search
+        document.getElementById('searchInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') searchAccounts();
+        });
+
+        console.log('🎮 KAI666777 - GAMING ACCOUNT SHOP 🎮');
+        console.log('🔑 Login Admin: kkhairulmaulana@gmail.com / kai777666');
+        console.log('📋 Admin bisa buat menu baru tanpa batasan!');
+    </script>
+
+</body>
+</html>
